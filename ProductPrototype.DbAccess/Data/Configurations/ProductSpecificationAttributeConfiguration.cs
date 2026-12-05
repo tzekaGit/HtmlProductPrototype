@@ -12,6 +12,9 @@ public sealed class ProductSpecificationAttributeConfiguration : IEntityTypeConf
         builder.HasKey(x => x.Id);
         builder.Property(x => x.CustomValue).HasMaxLength(4000).IsRequired(false);
 
+        // Convenience enum wrapper over AttributeTypeId; it is not a database column.
+        builder.Ignore(x => x.AttributeType);
+
         builder.HasOne<Product>()
             .WithMany()
             .HasForeignKey(x => x.ProductId)
