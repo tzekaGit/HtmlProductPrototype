@@ -11,6 +11,9 @@ public sealed class ProductAttributeMappingConfiguration : IEntityTypeConfigurat
         builder.ToTable("Product_ProductAttribute_Mapping");
         builder.HasKey(x => x.Id);
 
+        // Convenience enum wrapper over AttributeControlTypeId; it is not a database column.
+        builder.Ignore(x => x.AttributeControlType);
+
         builder.HasOne<Product>()
             .WithMany()
             .HasForeignKey(x => x.ProductId)
