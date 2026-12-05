@@ -1,0 +1,58 @@
+{
+  // Values that change when the website changes. Name -> value, nothing else.
+  "XPath": {
+    "ProductTitle": "//div[@class='productHeaderTitle']/h1",
+    "ShortDescription": "(//div[@id='product']//p[contains(concat(' ', normalize-space(@class), ' '), ' justify ')])[1]",
+    "FullDescription": "//div[@id='product']",
+    "ColorSwatchImages": "//div[@id='product']//img[contains(@src, '-CC-') or contains(@src, '-BT-')]",
+    "GroupHeaders": "//div[@id='pricing']/table[starts-with(@class, 'pt')]//td[@class='item']//h2",
+    "VariantTables": "//div[@id='pricing']/table[not(contains(concat(' ', normalize-space(@class), ' '), ' hiddenModels '))]",
+    "GroupHeaderTable": "self::table[starts-with(@class, 'pt')]",
+    "VariantRow": "self::table[contains(@class, 'description')]",
+    "TableColumnCounter": "./tr[1]/td | ./tr[1]/th",
+    "VariantSku": ".//td[starts-with(@class, 'model') or starts-with(@class, 'ocModel')]",
+    "GroupHeaderText": ".//td[@class='item']//h2",
+    "TableSpecification": ".//td[starts-with(@class, 'model')]/following-sibling::td[1]",
+    "TableAttributes": ".//select[not(contains(@name,'QTY'))]",
+    "AttributePlaceholder": "option[@selected]",
+    "AttributeOptions": "option[not(@selected) and not(@disabled)]",
+    "TextAttributeCells": ".//td[starts-with(@class, 'model')]/following-sibling::td[position() > 1][starts-with(@class, 'detail')][not(.//select)]",
+    "VariantWeight": ".//td[starts-with(@class, 'lbs')]",
+    "VariantPrice": ".//td[contains(@class, 'price')]",
+    "AssociatedName": ".//td[@class='ocDetail']//b",
+    "AssociatedDetail": ".//td[@class='ocDetail']"
+  },
+  "Number": {
+    "ParentProductTypeId": 10, // nopCommerce: 10 = grouped product
+    "ProductTemplateId": 2, // set to the id of your grouped-product template
+    "OrderMinimumQuantity": 1,
+    "OrderMaximumQuantity": 10,
+    "AttributeTypeId": 0,
+    "ProductAttributeControlTypeId": 1, // 1 = drop-down list
+    "ProductTypeId": 5,
+    "MinVariantColumns": 5, // a table row with this many cells or more is a variant
+    "MaxAssociatedColumns": 4 // a table row with this many cells or fewer is an associated product
+  },
+  "String": {
+    "SpecificationAttributeGroupName": "ProductGrouping1",
+    "SpecificationAttributeName": "ProductGrouping1",
+    "TableSpecificationAttributeGroupName": "TableColumn1",
+    "TableSpecificationAttributeName": "TableColumn1",
+    "AssociatedPricePattern": "\\$(\\d+(?:\\.\\d+)?)", // "$45/each" -> 45
+    "AttributeColorWord": "Color", // only the dropdowns whose label has this word are attributes
+    "TextAttributeName": "Color", // attribute name of a text cell such as "Black (River Finish)"
+    "FrameAttributeName": "Frame Color", // attribute name of a text cell that matches FrameTextPattern
+    "FrameTextPattern": "(?i)\\s+frame$", // "Black Frame"
+    "QuantityRangePattern": "^\\(\\s*\\d+\\s*(?:to\\s*\\d+|\\+)\\s*Units?\\s*\\)$" // "(1 to 2 Units)" is the quantity tier, not an attribute
+  },
+  "Boolean": {
+    "AllowFiltering": false,
+    "ShowOnProductPage": false
+  },
+  "ProductPages": [
+    "Classic-Style-Park-Bench-with-Perforated-Pattern-Steel",
+    "Classic-Style-Rectangular-Wood-Shelter-Table",
+    "Classic-Style-Square-Steel-Picnic-Table-Perforated-Pattern",
+    "Commercial-Steel-Flare-Top-Trash-Receptacle"
+  ]
+}
