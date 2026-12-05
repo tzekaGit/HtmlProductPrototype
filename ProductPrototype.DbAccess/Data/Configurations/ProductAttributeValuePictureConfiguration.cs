@@ -15,7 +15,7 @@ public sealed class ProductAttributeValuePictureConfiguration : IEntityTypeConfi
 
         // Keep the mapping independent of navigation properties. The current entity's
         // InverseProperty attribute refers to a collection that is not present on ProductAttributeValue.
-        builder.Ignore(x => x.ProductAttributeValue);
+        //builder.Ignore(x => x.ProductAttributeValue);
 
         builder.HasOne<ProductAttributeValue>()
             .WithMany()
