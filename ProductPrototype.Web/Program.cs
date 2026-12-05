@@ -6,8 +6,8 @@ var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
 builder.Services.AddProductExtraction(
-    connectionString: config.GetConnectionString("Belson4.91")
-        ?? throw new InvalidOperationException("Connection string 'Belson4.91' is missing in appsettings.json."),
+    connectionString: config.GetConnectionString("Belson.5.00")
+        ?? throw new InvalidOperationException("Connection string 'Belson.5.00' is missing in appsettings.json."),
     configPath: config["Extraction:ConfigPath"]
         ?? Path.Combine(AppContext.BaseDirectory, "Config", "extraction.json"));
 
