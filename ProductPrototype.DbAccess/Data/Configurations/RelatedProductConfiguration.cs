@@ -12,6 +12,5 @@ public sealed class RelatedProductConfiguration : IEntityTypeConfiguration<Relat
         builder.HasKey(x => x.Id);
 
         // nopCommerce's RelatedProductBuilder does not declare foreign-key constraints.
-        builder.HasIndex(x => new { x.ProductId1, x.ProductId2 });
     }
 }
