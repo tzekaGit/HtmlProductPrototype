@@ -17,6 +17,7 @@ public sealed class ProductDbContext(DbContextOptions<ProductDbContext> options)
     public DbSet<ProductAttribute> ProductAttributes => Set<ProductAttribute>();
     public DbSet<ProductAttributeMapping> ProductAttributeMappings => Set<ProductAttributeMapping>();
     public DbSet<ProductAttributeValue> ProductAttributeValues => Set<ProductAttributeValue>();
+    public DbSet<ProductAttributeValuePicture> ProductAttributeValuePictures => Set<ProductAttributeValuePicture>();
     public DbSet<PredefinedProductAttributeValue> PredefinedProductAttributeValues => Set<PredefinedProductAttributeValue>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
