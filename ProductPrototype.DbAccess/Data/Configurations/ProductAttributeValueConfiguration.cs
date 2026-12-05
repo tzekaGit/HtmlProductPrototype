@@ -17,6 +17,9 @@ public sealed class ProductAttributeValueConfiguration : IEntityTypeConfiguratio
         builder.Property(x => x.WeightAdjustment).HasPrecision(18, 4);
         builder.Property(x => x.Cost).HasPrecision(18, 4);
 
+        // Convenience enum wrapper over AttributeValueTypeId; it is not a database column.
+        builder.Ignore(x => x.AttributeValueType);
+
         builder.HasOne<ProductAttributeMapping>()
             .WithMany()
             .HasForeignKey(x => x.ProductAttributeMappingId)
